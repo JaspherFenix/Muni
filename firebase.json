@@ -72,7 +72,7 @@
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "no-cache, no-store, must-revalidate"
+            "value": "public, max-age=300"
           }
         ]
       },
@@ -81,7 +81,16 @@
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "no-cache, no-store, must-revalidate"
+            "value": "public, max-age=300"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
           }
         ]
       }
@@ -90,7 +99,10 @@
       "firebase.json",
       ".firebaserc",
       "firestore.rules",
+      "firestore.indexes.json",
+      "**/*-debug.log",
       "FIREBASE_SETUP.md",
+      "tests/**",
       "**/.*",
       ".git/**",
       ".firebase/**",

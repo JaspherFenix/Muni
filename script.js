@@ -3,7 +3,7 @@ import {
   loadFirebaseConfession,
   saveFirebaseConfession,
   searchFirebaseConfessions,
-} from "./firebase-client.js?v=20260626-3";
+} from "./firebase-client.js?v=20261202-1";
 
 const petalField = document.querySelector(".petal-field");
 const searchInput = document.querySelector("#searchName");
@@ -14,8 +14,12 @@ const resultsPagination = document.querySelector("#resultsPagination");
 const previousResultsButton = document.querySelector("#previousResults");
 const nextResultsButton = document.querySelector("#nextResults");
 const resultPage = document.querySelector("#resultPage");
+const retrySearchButton = document.querySelector("#retrySearch");
+const retryLetterButton = document.querySelector("#retryLetter");
 const archiveResults = document.querySelector("#archiveResults");
 const confessionForm = document.querySelector("#confessionForm");
+const confessionSubmitButtons = document.querySelectorAll('#confessionForm button[type="submit"], button[type="submit"][form="confessionForm"]');
+const sketchPanel = document.querySelector("#sketch");
 const recipientInput = document.querySelector("#recipientName");
 const messageInput = document.querySelector("#confessionMessage");
 const wordCount = document.querySelector("#wordCount");
@@ -87,6 +91,8 @@ let searchPageIndex = 0;
 let searchPageCursors = [null];
 let searchNextCursor = null;
 let searchHasMore = false;
+let isLoadingSearch = false;
+let isSendingConfession = false;
 let activeSearchQuery = "";
 let sendSuccessDialog = null;
 let sendSuccessRecipient = null;
@@ -359,18 +365,30 @@ function renderSearchLoading() {
   resultSummary.textContent = "Opening the candlelit registry...";
   renderEmptySearch("Searching sealed names...");
 
+  retrySearchButton.hidden = true;
   if (resultsPagination) {
     resultsPagination.hidden = true;
   }
 }
 
-function renderSearchError() {
+function requestErrorMessage(error) {
+  if (error?.code === "resource-exhausted") {
+    return "The registry is at capacity. Please try again later.";
+  }
+  if (navigator.onLine === false) {
+    return "You're offline. Reconnect and try again.";
+  }
+  return "The registry could not be reached. Please try again.";
+}
+
+function renderSearchError(error) {
   if (!searchResults || !resultSummary) {
     return;
   }
 
-  resultSummary.textContent = "The registry could not be reached.";
-  renderEmptySearch("Please try searching again in a moment.");
+  resultSummary.textContent = requestErrorMessage(error);
+  searchResults.replaceChildren();
+  retrySearchButton.hidden = false;
 
   if (resultsPagination) {
     resultsPagination.hidden = true;
@@ -905,24 +923,46 @@ function renderSelectedLetter(confession) {
   closeLetter();
 }
 
-async function loadSearchPage(pageIndex) {
-  if (!searchResults) {
+async function loadSearchPage(pageIndex, cursor = searchPageCursors[pageIndex]) {
+  if (!searchResults || isLoadingSearch) {
     return;
   }
 
-  renderSearchLoading();
+  isLoadingSearch = true;
+  searchResults.setAttribute("aria-busy", "true");
+  const isInitialLoad = pageIndex === 0 && !searchResults.querySelector(".search-result");
+  if (isInitialLoad) {
+    renderSearchLoading();
+  } else {
+    previousResultsButton.disabled = true;
+    nextResultsButton.disabled = true;
+  }
 
-  const page = await searchFirebaseConfessions(firebaseConfig, {
-    searchTerm: activeSearchQuery,
-    pageSize: searchPageSize,
-    startAfterDocument: searchPageCursors[pageIndex],
-  });
+  try {
+    const page = await searchFirebaseConfessions(firebaseConfig, {
+      searchTerm: activeSearchQuery,
+      pageSize: searchPageSize,
+      startAfterDocument: cursor,
+    });
 
-  searchPageIndex = pageIndex;
-  searchNextCursor = page.nextCursor;
-  searchHasMore = page.hasMore;
-  confessions = page.items.map(normalizeConfession);
-  renderSearchResults(confessions, activeSearchQuery, pageIndex + 1, page.hasMore);
+    searchPageCursors[pageIndex] = cursor;
+    searchPageIndex = pageIndex;
+    searchNextCursor = page.nextCursor;
+    searchHasMore = page.hasMore;
+    confessions = page.items.map(normalizeConfession);
+    renderSearchResults(confessions, activeSearchQuery, pageIndex + 1, page.hasMore);
+  } catch (error) {
+    console.warn("Ink and Roses could not load the search page.", error);
+    if (isInitialLoad) {
+      renderSearchError(error);
+    } else {
+      resultSummary.textContent = requestErrorMessage(error);
+      updateSearchPagination(searchPageIndex + 1, searchHasMore);
+    }
+  } finally {
+    isLoadingSearch = false;
+    searchResults.removeAttribute("aria-busy");
+  }
 }
 
 async function initResultsPage() {
@@ -975,15 +1015,27 @@ async function initConfessionPage() {
 
   cleanConfessionUrl(id);
 
-  const savedConfession = await loadFirebaseConfession(firebaseConfig, id);
-  const confession = savedConfession ? normalizeConfession(savedConfession) : null;
+  retryLetterButton.hidden = true;
+  setStatus("Opening the sealed letter...");
 
-  if (confession) {
-    renderSelectedLetter(confession);
-    return;
+  try {
+    const savedConfession = await loadFirebaseConfession(firebaseConfig, id);
+    if (savedConfession) {
+      renderSelectedLetter(normalizeConfession(savedConfession));
+      setStatus("");
+    } else {
+      renderMissingLetter();
+    }
+  } catch (error) {
+    if (error.code === "permission-denied") {
+      renderMissingLetter();
+      return;
+    }
+
+    console.warn("Ink and Roses could not load the sealed letter.", error);
+    setStatus(requestErrorMessage(error));
+    retryLetterButton.hidden = false;
   }
-
-  renderMissingLetter();
 }
 
 function fillSketchPaper(targetContext = ctx, targetCanvas = canvas) {
@@ -1324,10 +1376,18 @@ function downloadConfessionCard() {
   sketchImage.src = getConfessionSketchImage(latestConfession);
 }
 
+function setSendingConfession(sending) {
+  isSendingConfession = sending;
+  confessionSubmitButtons.forEach((button) => { button.disabled = sending; });
+  recipientInput.readOnly = sending;
+  messageInput.readOnly = sending;
+  sketchPanel.inert = sending;
+}
+
 async function sealConfession(event) {
   event.preventDefault();
 
-  if (!recipientInput || !messageInput || !canvas) {
+  if (isSendingConfession || !recipientInput || !messageInput || !canvas) {
     return;
   }
 
@@ -1349,6 +1409,11 @@ async function sealConfession(event) {
     return;
   }
 
+  if (navigator.onLine === false) {
+    setStatus("You're offline. Reconnect to send your confession. Your draft is still here.");
+    return;
+  }
+
   const confession = normalizeConfession({
     id: makeId(),
     recipient,
@@ -1359,7 +1424,11 @@ async function sealConfession(event) {
     demo: false,
   });
 
+  setSendingConfession(true);
   setStatus("Saving your confession...");
+  const slowSave = setTimeout(() => {
+    setStatus("Still saving. Keep this page open to avoid losing your draft.");
+  }, 12_000);
 
   try {
     const savedRemotely = await saveFirebaseConfession(firebaseConfig, {
@@ -1376,19 +1445,23 @@ async function sealConfession(event) {
       setStatus("Firebase is not configured, so the confession was not saved.");
       return;
     }
-
-    confessions = sortByNewest([confession, ...confessions]);
-    renderArchive();
-    confessionForm.reset();
-    clearReferenceImage();
-    resetSketch();
-    updateMessageMetrics();
-    setStatus("Your anonymous confession has been sealed and added to search.");
-    showSendSuccess(confession);
   } catch (error) {
     console.warn("Ink and Roses could not save this confession to Firebase.", error);
-    setStatus("Firebase could not save this confession. Please try again.");
+    setStatus(`${requestErrorMessage(error)} Your draft is still here.`);
+    return;
+  } finally {
+    clearTimeout(slowSave);
+    setSendingConfession(false);
   }
+
+  confessions = sortByNewest([confession, ...confessions]);
+  renderArchive();
+  confessionForm.reset();
+  clearReferenceImage();
+  resetSketch();
+  updateMessageMetrics();
+  setStatus("Your anonymous confession has been sealed and added to search.");
+  showSendSuccess(confession);
 }
 
 if (canvas) {
@@ -1464,39 +1537,18 @@ window.addEventListener("beforeunload", () => {
 });
 messageInput?.addEventListener("input", updateMessageMetrics);
 confessionForm?.addEventListener("submit", sealConfession);
-previousResultsButton?.addEventListener("click", async () => {
-  if (searchPageIndex === 0) {
-    return;
-  }
-
-  previousResultsButton.disabled = true;
-  nextResultsButton.disabled = true;
-
-  try {
-    searchPageCursors.pop();
-    await loadSearchPage(searchPageIndex - 1);
-  } catch (error) {
-    console.warn("Ink and Roses could not open the previous search page.", error);
-    renderSearchError();
+previousResultsButton?.addEventListener("click", () => {
+  if (searchPageIndex > 0) {
+    void loadSearchPage(searchPageIndex - 1);
   }
 });
-nextResultsButton?.addEventListener("click", async () => {
-  if (!searchHasMore || !searchNextCursor) {
-    return;
-  }
-
-  previousResultsButton.disabled = true;
-  nextResultsButton.disabled = true;
-
-  try {
-    searchPageCursors.push(searchNextCursor);
-    await loadSearchPage(searchPageIndex + 1);
-  } catch (error) {
-    searchPageCursors.pop();
-    console.warn("Ink and Roses could not open the next search page.", error);
-    renderSearchError();
+nextResultsButton?.addEventListener("click", () => {
+  if (searchHasMore && searchNextCursor) {
+    void loadSearchPage(searchPageIndex + 1, searchNextCursor);
   }
 });
+retrySearchButton?.addEventListener("click", () => loadSearchPage(0));
+retryLetterButton?.addEventListener("click", initConfessionPage);
 
 searchForms.forEach((form) => {
   form.addEventListener("submit", (event) => {
@@ -1509,7 +1561,9 @@ searchForms.forEach((form) => {
 
     if (!query) {
       event.preventDefault();
-      renderSearchPrompt();
+      if (!activeSearchQuery) {
+        renderSearchPrompt();
+      }
       queryInput?.focus();
     }
   });
@@ -1542,23 +1596,19 @@ async function initializeRegistry() {
   }
 
   try {
-    document.documentElement.dataset.firebase = "connecting";
-
     if (searchResults) {
       await initResultsPage();
     } else if (letterStage) {
       await initConfessionPage();
     }
 
-    document.documentElement.dataset.firebase = "connected";
   } catch (error) {
-    document.documentElement.dataset.firebase = "offline";
     console.warn("Ink and Roses could not load Firebase confessions.", error);
 
     if (searchResults) {
-      renderSearchError();
+      renderSearchError(error);
     } else if (letterStage) {
-      renderMissingLetter();
+      setStatus(requestErrorMessage(error));
     }
   }
 }

@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=20260626-3" />
+    <link rel="stylesheet" href="/styles.css?v=20261202-1" />
   </head>
   <body class="paper-page">
     <div class="petal-field" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
         <div class="page-heading">
           <p class="eyebrow dark">Matched names</p>
           <h1 id="resultsTitle">Sealed Papers Found in the Candlelit Registry</h1>
-          <p id="resultSummary" class="page-subtitle">
+          <p id="resultSummary" class="page-subtitle" role="status">
             Search from the home page to reveal matching names.
           </p>
         </div>
@@ -50,6 +50,7 @@
         <div class="search-results" id="searchResults" aria-live="polite">
           <p class="empty-state">No name has been searched yet.</p>
         </div>
+        <button class="button primary request-retry" type="button" id="retrySearch" hidden>Retry search</button>
 
         <nav class="results-pagination" id="resultsPagination" aria-label="Search result pages" hidden>
           <button class="button pagination-button" type="button" id="previousResults">
@@ -67,6 +68,6 @@
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="/firebase-config.js?v=20260626-2"></script>
-    <script type="module" src="/script.js?v=20260626-3"></script>
+    <script type="module" src="/script.js?v=20261202-1"></script>
   </body>
 </html>

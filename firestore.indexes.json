@@ -1,4 +1,12 @@
 {
   "indexes": [],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    { "collectionGroup": "confessions", "fieldPath": "*", "indexes": [] },
+    { "collectionGroup": "confessionIndex", "fieldPath": "*", "indexes": [] },
+    {
+      "collectionGroup": "confessionIndex",
+      "fieldPath": "recipientSearch",
+      "indexes": [{ "order": "ASCENDING", "queryScope": "COLLECTION" }]
+    }
+  ]
 }

@@ -415,6 +415,10 @@ img.brand-sigil {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
 }
 
+.button.request-retry[hidden] {
+  display: none;
+}
+
 .search-button {
   width: 100%;
   min-height: 58px;
