@@ -235,7 +235,7 @@ function clearRetiredConfessionStorage() {
   try {
     retiredConfessionStorageKeys.forEach((key) => window.localStorage.removeItem(key));
   } catch (error) {
-    console.warn("Ink and Roses could not clear retired browser data.", error);
+    console.warn("MUNI could not clear retired browser data.", error);
   }
 }
 
@@ -952,7 +952,7 @@ async function loadSearchPage(pageIndex, cursor = searchPageCursors[pageIndex]) 
     confessions = page.items.map(normalizeConfession);
     renderSearchResults(confessions, activeSearchQuery, pageIndex + 1, page.hasMore);
   } catch (error) {
-    console.warn("Ink and Roses could not load the search page.", error);
+    console.warn("MUNI could not load the search page.", error);
     if (isInitialLoad) {
       renderSearchError(error);
     } else {
@@ -1000,7 +1000,7 @@ function renderMissingLetter() {
   }
 
   if (letterSealName) {
-    letterSealName.textContent = "Ink and Roses";
+    letterSealName.textContent = "MUNI";
   }
 
   setStatus("This confession is no longer available.");
@@ -1032,7 +1032,7 @@ async function initConfessionPage() {
       return;
     }
 
-    console.warn("Ink and Roses could not load the sealed letter.", error);
+    console.warn("MUNI could not load the sealed letter.", error);
     setStatus(requestErrorMessage(error));
     retryLetterButton.hidden = false;
   }
@@ -1250,7 +1250,7 @@ function downloadSketch() {
   }
 
   const link = document.createElement("a");
-  link.download = "ink-and-roses-sketch.png";
+  link.download = "muni-sketch.png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 }
@@ -1321,7 +1321,7 @@ async function copyConfessionText() {
     await navigator.clipboard.writeText(text);
     setStatus("The sealed confession text has been copied.");
   } catch (error) {
-    setStatus("The confession is sealed in Ink and Roses, but copying was blocked.");
+    setStatus("The confession is sealed on MUNI, but copying was blocked.");
   }
 }
 
@@ -1359,7 +1359,7 @@ function downloadConfessionCard() {
 
     cardContext.fillStyle = "#8c6b2a";
     cardContext.font = "italic 28px Georgia";
-    cardContext.fillText("Sent from Ink and Roses", 108, 650);
+    cardContext.fillText("Sent from MUNI", 108, 650);
 
     cardContext.drawImage(sketchImage, 790, 168, 300, 300);
     cardContext.strokeStyle = "#541928";
@@ -1367,7 +1367,7 @@ function downloadConfessionCard() {
     cardContext.strokeRect(790, 168, 300, 300);
 
     const link = document.createElement("a");
-    link.download = "ink-and-roses-confession.png";
+    link.download = "muni-confession.png";
     link.href = cardCanvas.toDataURL("image/png");
     link.click();
     setStatus("The confession card has been downloaded.");
@@ -1446,7 +1446,7 @@ async function sealConfession(event) {
       return;
     }
   } catch (error) {
-    console.warn("Ink and Roses could not save this confession to Firebase.", error);
+    console.warn("MUNI could not save this confession to Firebase.", error);
     setStatus(`${requestErrorMessage(error)} Your draft is still here.`);
     return;
   } finally {
@@ -1591,7 +1591,7 @@ async function initializeRegistry() {
 
   if (!hasFirebaseConfig(firebaseConfig)) {
     document.documentElement.dataset.firebase = "unconfigured";
-    console.warn("Ink and Roses needs Firebase configuration before confessions can be loaded or saved.");
+    console.warn("MUNI needs Firebase configuration before confessions can be loaded or saved.");
     return;
   }
 
@@ -1603,7 +1603,7 @@ async function initializeRegistry() {
     }
 
   } catch (error) {
-    console.warn("Ink and Roses could not load Firebase confessions.", error);
+    console.warn("MUNI could not load Firebase confessions.", error);
 
     if (searchResults) {
       renderSearchError(error);
