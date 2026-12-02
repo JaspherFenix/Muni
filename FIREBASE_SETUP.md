@@ -1,6 +1,9 @@
 # Firebase setup
 
-The repository is connected to the `ink-and-roses` Firebase project.
+The repository is connected to the **MUNI** Firebase project (project ID:
+`ink-and-roses`). The primary Hosting site is [muni-letters.web.app](https://muni-letters.web.app/).
+The previous Hosting site remains online for existing links and is not updated by
+regular deployments.
 
 Required Firebase console settings:
 
