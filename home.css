@@ -233,34 +233,43 @@
 }
 
 .muni-steps li {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 4px;
+  min-width: 0;
+}
+
+.muni-step-card {
   min-width: 0;
   padding: 23px;
   border-radius: 8px;
   background: var(--muni-light);
 }
 
-.muni-step-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.muni-step-top span {
+.muni-step-number {
+  justify-self: end;
+  margin-inline-end: 10px;
   color: #99701a;
   font: italic 600 37px/1 var(--muni-display-font);
 }
 
-.muni-steps svg {
+.muni-step-card :is(svg, i) {
+  display: block;
   width: 23px;
   height: 23px;
-  flex: none;
+  margin-bottom: 10px;
   color: var(--muni-red);
 }
 
 .muni-steps h3 {
   font-size: 29px;
+}
+
+.muni-step-card p {
+  margin: 6px 0 0;
+  color: var(--muni-muted);
+  font-size: 15px;
+  line-height: 1.35;
 }
 
 .muni-letter-types {
@@ -705,26 +714,27 @@
     gap: 8px;
   }
 
-  .muni-steps li {
+  .muni-step-card {
     padding: 11px 9px;
   }
 
-  .muni-step-top {
-    margin-bottom: 6px;
-  }
-
-  .muni-step-top span {
+  .muni-step-number {
     font-size: 28px;
   }
 
-  .muni-steps svg {
+  .muni-step-card :is(svg, i) {
     width: 19px;
     height: 19px;
+    margin-bottom: 6px;
   }
 
   .muni-steps h3 {
     font-size: 20px;
     overflow-wrap: anywhere;
+  }
+
+  .muni-step-card p {
+    font-size: 12px;
   }
 
   .muni-letter-types {
