@@ -4,7 +4,7 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
-    "site": "muni-letters",
+    "site": "muni-letter",
     "public": ".",
     "cleanUrls": true,
     "rewrites": [

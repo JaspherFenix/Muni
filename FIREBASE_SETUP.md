@@ -1,9 +1,10 @@
 # Firebase setup
 
-The repository is connected to the **MUNI** Firebase project (project ID:
-`ink-and-roses`). The primary Hosting site is [muni-letters.web.app](https://muni-letters.web.app/).
-The previous Hosting site remains online for existing links and is not updated by
-regular deployments.
+The repository is connected to the **Muni** Firebase project (project ID:
+`muni-f679b`). The primary Hosting site is [muni-letter.web.app](https://muni-letter.web.app/).
+The previous project (`ink-and-roses`) retains the original Firestore records as
+a read-only archive. Its two Hosting addresses still serve the app for existing
+links and connect to the new database, but are not updated by regular deployments.
 
 Required Firebase console settings:
 
