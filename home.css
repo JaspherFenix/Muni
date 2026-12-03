@@ -227,7 +227,7 @@
 
 .muni-steps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 23px;
 }
@@ -237,10 +237,6 @@
   padding: 23px;
   border-radius: 8px;
   background: var(--muni-light);
-}
-
-.muni-steps li:last-child {
-  grid-column: 1 / -1;
 }
 
 .muni-step-top {
@@ -695,7 +691,6 @@
     font-size: 27px;
   }
 
-  .muni-steps,
   .muni-privacy {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -706,12 +701,30 @@
     margin-top: 21px;
   }
 
+  .muni-steps {
+    gap: 8px;
+  }
+
   .muni-steps li {
-    padding: 16px;
+    padding: 11px 9px;
+  }
+
+  .muni-step-top {
+    margin-bottom: 6px;
+  }
+
+  .muni-step-top span {
+    font-size: 28px;
+  }
+
+  .muni-steps svg {
+    width: 19px;
+    height: 19px;
   }
 
   .muni-steps h3 {
-    font-size: 27px;
+    font-size: 20px;
+    overflow-wrap: anywhere;
   }
 
   .muni-letter-types {
