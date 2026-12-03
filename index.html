@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=20261202-1" />
-    <link rel="stylesheet" href="/home.css?v=20261203-1" />
+    <link rel="stylesheet" href="/home.css?v=20261203-2" />
   </head>
   <body class="muni-home" id="home">
     <header class="muni-header muni-wrap">
@@ -88,24 +88,32 @@
 
           <ul class="muni-letter-types">
             <li>
-              <div class="muni-envelope" aria-hidden="true"><span></span></div>
-              <h3>Confession</h3>
-              <p>Something left unsaid.</p>
+              <button class="muni-sample" type="button" data-letter-sample="confession" aria-haspopup="dialog" aria-label="Open confession example">
+                <span class="muni-envelope" aria-hidden="true"><span></span></span>
+                <span class="muni-sample-title">Confession</span>
+                <span class="muni-sample-description">Something left unsaid.</span>
+              </button>
             </li>
             <li class="muni-letter-thanks">
-              <div class="muni-envelope" aria-hidden="true"><span></span></div>
-              <h3>Thank you</h3>
-              <p>For something that stayed with you.</p>
+              <button class="muni-sample" type="button" data-letter-sample="thanks" aria-haspopup="dialog" aria-label="Open thank you example">
+                <span class="muni-envelope" aria-hidden="true"><span></span></span>
+                <span class="muni-sample-title">Thank you</span>
+                <span class="muni-sample-description">For something that stayed with you.</span>
+              </button>
             </li>
             <li class="muni-letter-apology">
-              <div class="muni-envelope" aria-hidden="true"><span></span></div>
-              <h3>Apology</h3>
-              <p>Words you wish you had said.</p>
+              <button class="muni-sample" type="button" data-letter-sample="apology" aria-haspopup="dialog" aria-label="Open apology example">
+                <span class="muni-envelope" aria-hidden="true"><span></span></span>
+                <span class="muni-sample-title">Apology</span>
+                <span class="muni-sample-description">Words you wish you had said.</span>
+              </button>
             </li>
             <li class="muni-letter-memory">
-              <div class="muni-envelope" aria-hidden="true"><span></span></div>
-              <h3>Memory</h3>
-              <p>A moment you still remember.</p>
+              <button class="muni-sample" type="button" data-letter-sample="memory" aria-haspopup="dialog" aria-label="Open memory example">
+                <span class="muni-envelope" aria-hidden="true"><span></span></span>
+                <span class="muni-sample-title">Memory</span>
+                <span class="muni-sample-description">A moment you still remember.</span>
+              </button>
             </li>
           </ul>
 
@@ -159,8 +167,32 @@
       <div class="muni-copyright">&copy; 2026 MUNI</div>
     </footer>
 
+    <dialog class="muni-example" id="letterExample" aria-labelledby="exampleTitle">
+      <form method="dialog">
+        <button class="muni-example-close" type="submit" aria-label="Close example" autofocus>
+          <i data-lucide="x" aria-hidden="true"></i>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </form>
+      <div class="muni-example-cover muni-envelope" aria-hidden="true"><span></span></div>
+      <article class="muni-example-letter">
+        <figure class="muni-example-sketch">
+          <svg viewBox="0 0 160 160" role="img" aria-labelledby="exampleSketchTitle">
+            <title id="exampleSketchTitle"></title>
+            <path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </figure>
+        <div class="muni-example-copy">
+          <p class="muni-kicker" id="exampleKind"></p>
+          <h2 id="exampleTitle"></h2>
+          <p id="exampleMessage"></p>
+        </div>
+      </article>
+    </dialog>
+
     <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="/firebase-config.js?v=20261203-2"></script>
     <script type="module" src="/script.js?v=20261203-1"></script>
+    <script type="module" src="/home-examples.js?v=20261203-1"></script>
   </body>
 </html>
