@@ -247,8 +247,7 @@
 }
 
 .muni-step-number {
-  justify-self: end;
-  margin-inline-end: 10px;
+  justify-self: start;
   color: #99701a;
   font: italic 600 37px/1 var(--muni-display-font);
 }
