@@ -4,185 +4,131 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MUNI</title>
-    <meta
-      name="description"
-      content="MUNI is an anonymous confession registry for searching names, opening sealed letters, and sketching feelings."
-    />
+    <meta name="description" content="Write an anonymous letter, sketch a face from memory, or search a name to find a sealed letter on MUNI." />
     <link rel="icon" type="image/png" href="/assets/favicon.png?v=20261203-1" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261203-1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=20261202-1" />
+    <link rel="stylesheet" href="/home.css?v=20261203-1" />
   </head>
-  <body class="home-page">
-    <div class="petal-field" aria-hidden="true"></div>
+  <body class="muni-home" id="home">
+    <header class="muni-header muni-wrap">
+      <a class="muni-wordmark" href="/" aria-label="MUNI home">
+        <img src="/assets/favicon.png?v=20261203-1" width="42" height="42" alt="" />
+        <span>MUNI</span>
+      </a>
+      <nav class="muni-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#letters">Letters</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <a class="muni-button muni-header-action" href="/send">Write a letter</a>
+    </header>
 
-    <main class="scroll-page">
-      <section class="home-screen" id="home" aria-labelledby="pageTitle">
-        <img
-          class="home-image"
-          src="/assets/medieval-dream-garden.png"
-          alt="A moonlit medieval garden with roses, old stone arches, and a mysterious figure."
-        />
-        <div class="home-shade" aria-hidden="true"></div>
-        <div class="vine-frame" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+    <main>
+      <section class="muni-hero muni-wrap" aria-labelledby="pageTitle">
+        <div class="muni-hero-copy">
+          <h1 class="muni-kicker" id="pageTitle">Anonymous paper confessions</h1>
+          <p class="muni-display">Some feelings are easier to <em>draw</em> than to say.</p>
+          <p class="muni-intro">Write a letter, sketch their face from memory, and seal it with no name. When they search for theirs, it is waiting.</p>
 
-        <div class="hero-search">
-          <p class="eyebrow">MUNI &middot; Anonymous confessions</p>
-          <h1 id="pageTitle">Sketch the Face Behind Your Feelings</h1>
-          <p class="home-subtitle">
-            Search a name whispered beneath the roses, then open the sealed paper
-            confession and the sketch hidden inside it.
-          </p>
-
-          <form class="home-search-form" action="/results" method="get" aria-label="Search sealed names">
-            <input
-              id="searchName"
-              name="q"
-              type="search"
-              autocomplete="off"
-              maxlength="80"
-              required
-              placeholder="Search a name"
-            />
-            <button class="button primary search-button" type="submit">
-              <i data-lucide="search"></i>
-              <span>Search</span>
+          <form class="muni-search" action="/results" method="get" role="search" aria-label="Find a letter">
+            <input id="searchName" name="q" type="search" autocomplete="off" maxlength="80" required placeholder="Search a name" aria-label="Recipient name" />
+            <button class="muni-button" type="submit">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <span>Find a letter</span>
             </button>
           </form>
 
-          <div class="home-actions" aria-label="Home actions">
-            <button class="button primary home-action-button" type="button" data-scroll-target="send">
-              <i data-lucide="feather"></i>
-              <span>Send a message</span>
-            </button>
-            <button class="button archive-action-button" type="button" data-scroll-target="archive" aria-label="Go to archive" hidden aria-hidden="true">
-              <i data-lucide="archive"></i>
-              <span>Archive</span>
-            </button>
+          <div class="muni-hero-action">
+            <span>Have something to say?</span>
+            <a class="muni-button muni-button-soft" href="/send">Write a letter</a>
           </div>
+          <p class="muni-disclosure">
+            <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+            <span><strong>Anonymous, not private.</strong> Letters are public; no sender name is shown.</span>
+          </p>
+        </div>
+
+        <img class="muni-hero-art" src="/assets/muni-envelope.webp" width="960" height="978" fetchpriority="high"
+          alt="A sketched portrait and letter behind an envelope with a burgundy M wax seal." />
+      </section>
+
+      <section class="muni-band muni-steps-band" id="how-it-works" aria-labelledby="steps-title">
+        <div class="muni-wrap">
+          <p class="muni-kicker">How it works</p>
+          <h2 id="steps-title">How a letter travels</h2>
+          <ol class="muni-steps">
+            <li>
+              <div class="muni-step-top"><i data-lucide="pencil" aria-hidden="true"></i><span aria-hidden="true">1</span></div>
+              <h3>Write and sketch</h3>
+              <p>A message and a portrait from memory. A reference photo can stay beside your canvas without becoming part of the letter.</p>
+            </li>
+            <li>
+              <div class="muni-step-top"><i data-lucide="mail" aria-hidden="true"></i><span aria-hidden="true">2</span></div>
+              <h3>Seal it, no name</h3>
+              <p>Your sketch and message become a sealed letter without a sender name.</p>
+            </li>
+            <li>
+              <div class="muni-step-top"><i data-lucide="search" aria-hidden="true"></i><span aria-hidden="true">3</span></div>
+              <h3>Found by name</h3>
+              <p>The envelope appears when someone searches the recipient's name. Breaking the seal reveals the sketch and message.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="home-content-section compose-section" id="send" aria-labelledby="composeTitle">
-        <div class="page-shell">
-          <div class="page-heading">
-            <p class="eyebrow dark">The confession chamber</p>
-            <h1 id="composeTitle">Write What the Roses Kept Quiet</h1>
-            <p class="page-subtitle">
-              Send an anonymous paper confession with a sketch from memory.
-            </p>
-          </div>
+      <section class="muni-band" id="letters" aria-labelledby="letters-title">
+        <div class="muni-wrap">
+          <p class="muni-kicker">Letters</p>
+          <h2 id="letters-title">Every kind of feeling fits in an envelope</h2>
+          <p class="muni-section-intro">Not only confessions. An envelope can hold a thank-you, an apology, or a memory.</p>
 
-          <div class="confession-workbench">
-            <form class="confession-panel" id="confessionForm" aria-label="Anonymous confession form">
-              <div class="panel-heading" id="confess">
-                <p class="eyebrow dark">The sealed whisper</p>
-                <h2>Anonymous confession</h2>
-              </div>
+          <ul class="muni-letter-types">
+            <li>
+              <div class="muni-envelope" aria-hidden="true"><span></span></div>
+              <h3>Confession</h3>
+              <p>Something left unsaid.</p>
+            </li>
+            <li class="muni-letter-thanks">
+              <div class="muni-envelope" aria-hidden="true"><span></span></div>
+              <h3>Thank you</h3>
+              <p>For something that stayed with you.</p>
+            </li>
+            <li class="muni-letter-apology">
+              <div class="muni-envelope" aria-hidden="true"><span></span></div>
+              <h3>Apology</h3>
+              <p>Words you wish you had said.</p>
+            </li>
+            <li class="muni-letter-memory">
+              <div class="muni-envelope" aria-hidden="true"><span></span></div>
+              <h3>Memory</h3>
+              <p>A moment you still remember.</p>
+            </li>
+          </ul>
 
-              <label class="field">
-                <span>To</span>
-                <input
-                  id="recipientName"
-                  name="recipient"
-                  type="text"
-                  autocomplete="off"
-                  maxlength="80"
-                  placeholder="The person in your dream"
-                  required
-                />
-              </label>
-
-              <label class="field">
-                <span>Message</span>
-                <textarea
-                  id="confessionMessage"
-                  name="message"
-                  rows="8"
-                  maxlength="1000"
-                  placeholder="I have been keeping this quiet beneath the roses..."
-                  required
-                ></textarea>
-              </label>
-
-              <div class="message-metrics" aria-live="polite">
-                <span id="wordCount">0 words</span>
-                <span id="inkMood">Rose ink</span>
-              </div>
-
-              <button class="button reference-button" type="button" id="chooseReference">
-                <i data-lucide="image-plus"></i>
-                <span>Choose and crop reference</span>
-              </button>
-              <input id="referenceImageInput" type="file" accept="image/*" hidden />
-
-              <button class="button primary send-button desktop-submit" type="submit">
-                <i data-lucide="send"></i>
-                <span>Send confession</span>
-              </button>
-              <p class="form-response desktop-submit-response" role="status" aria-live="polite"></p>
-            </form>
-
-            <section class="sketch-panel" id="sketch" aria-labelledby="sketchTitle">
-              <div class="panel-heading">
-                <p class="eyebrow dark">The portrait from memory</p>
-                <h2 id="sketchTitle">Sketch their face</h2>
-              </div>
-
-              <div class="sketch-toolbar" aria-label="Sketch tools">
-                <button class="tool-button icon-only is-active" type="button" data-tool="pen" aria-label="Pen">
-                  <i data-lucide="pen-line"></i>
-                </button>
-                <button class="tool-button icon-only" type="button" data-tool="eraser" aria-label="Eraser">
-                  <i data-lucide="eraser"></i>
-                </button>
-                <label class="tool-control swatch-control" aria-label="Ink color">
-                  <input id="inkColor" type="color" value="#541928" />
-                  <span>Ink</span>
-                </label>
-                <label class="tool-control range-control">
-                  <span>Size</span>
-                  <input id="brushSize" type="range" min="2" max="34" value="7" />
-                </label>
-                <button class="tool-button icon-only" type="button" id="undoSketch" aria-label="Undo">
-                  <i data-lucide="undo-2"></i>
-                </button>
-                <button class="tool-button icon-only" type="button" id="clearSketch" aria-label="Clear">
-                  <i data-lucide="trash-2"></i>
-                </button>
-                <button class="tool-button icon-only" type="button" id="downloadSketch" aria-label="Download sketch">
-                  <i data-lucide="download"></i>
-                </button>
-              </div>
-
-              <div class="canvas-frame">
-                <canvas
-                  id="loveSketch"
-                  width="900"
-                  height="900"
-                  aria-label="Sketch canvas"
-                ></canvas>
-              </div>
-            </section>
-
-            <div class="mobile-submit-wrap">
-              <button class="button primary send-button" type="submit" form="confessionForm">
-                <i data-lucide="send"></i>
-                <span>Send confession</span>
-              </button>
-              <p class="form-response" role="status" aria-live="polite"></p>
+          <section class="muni-privacy" id="privacy" aria-labelledby="privacy-title">
+            <div>
+              <p class="muni-kicker">Before you send</p>
+              <h2 id="privacy-title">Anonymous, <em>not private.</em></h2>
+              <p>MUNI does not ask for a sender name. The letter itself is public, so share only what you would be comfortable with others reading.</p>
             </div>
-          </div>
+            <ul>
+              <li><i data-lucide="check" aria-hidden="true"></i><span><strong>No sender name is shown.</strong> Published letters do not carry a sender name.</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span><strong>Letters are public.</strong> Anyone can find one by searching the recipient's name.</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span><strong>Reference photos stay on your device.</strong> They are not part of the published letter.</span></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="muni-band muni-closing" id="send" aria-labelledby="closing-title">
+        <div class="muni-wrap">
+          <h2 id="closing-title">What have you been keeping <em>beneath the roses?</em></h2>
+          <p>A thank-you, an apology, a memory, or something you never found the words for.</p>
+          <a class="muni-button muni-button-light" href="/send">Write a letter</a>
         </div>
       </section>
 
@@ -190,73 +136,30 @@
         <div class="page-shell">
           <div class="page-heading">
             <p class="eyebrow dark">The paper archive</p>
-            <h1 id="archiveTitle">Letters Waiting Beneath the Gold Seal</h1>
-            <p class="page-subtitle">
-              Open a saved paper to read the confession and see the sketch beside it.
-            </p>
+            <h2 id="archiveTitle">Letters Waiting Beneath the Gold Seal</h2>
+            <p class="page-subtitle">Open a saved paper to read the confession and see the sketch beside it.</p>
           </div>
-
           <div class="archive-grid" id="archiveResults" aria-live="polite"></div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <a class="footer-brand" href="#home" aria-label="MUNI home">
-          <img src="/assets/favicon.png?v=20261203-1" alt="" />
+    <footer class="muni-footer">
+      <div class="muni-wrap muni-footer-main">
+        <a class="muni-wordmark" href="/" aria-label="MUNI home">
+          <img src="/assets/favicon.png?v=20261203-1" width="42" height="42" alt="" />
           <span>MUNI</span>
         </a>
-        <p class="footer-line">Letters fade. Ink remembers.</p>
-        <div class="footer-end">
-          <span>&copy; 2026 MUNI</span>
-          <a class="footer-top" href="#home" aria-label="Back to top">
-            <i data-lucide="arrow-up"></i>
-          </a>
-        </div>
+        <p>Letters fade. Ink remembers.</p>
+        <nav aria-label="Footer navigation">
+          <a href="#how-it-works">About</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
       </div>
+      <div class="muni-copyright">&copy; 2026 MUNI</div>
     </footer>
 
-    <aside class="reference-window" id="referenceWindow" aria-label="Sketch reference" hidden>
-      <div class="reference-window-bar" id="referenceWindowBar">
-        <span>Sketch reference</span>
-        <button class="reference-close" type="button" id="closeReference" aria-label="Close sketch reference">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-      <img id="referenceImage" alt="Selected sketch reference" />
-      <button class="reference-resize-handle" type="button" id="referenceResizeHandle" aria-label="Resize sketch reference">
-        <i data-lucide="move-diagonal-2"></i>
-      </button>
-    </aside>
-
-    <div class="reference-crop-dialog" id="referenceCropDialog" role="dialog" aria-modal="true" aria-labelledby="referenceCropTitle" hidden>
-      <section class="reference-crop-panel">
-        <header class="reference-crop-header">
-          <h2 id="referenceCropTitle">Crop reference</h2>
-          <button class="reference-crop-close" type="button" id="cancelReferenceCrop" aria-label="Cancel cropping">
-            <i data-lucide="x"></i>
-          </button>
-        </header>
-        <div class="reference-crop-viewport" id="referenceCropViewport">
-          <img id="referenceCropImage" alt="Reference image being cropped" />
-          <div class="reference-crop-guide" aria-hidden="true"></div>
-        </div>
-        <label class="reference-crop-zoom">
-          <span>Zoom</span>
-          <input id="referenceCropZoom" type="range" min="100" max="300" value="100" />
-        </label>
-        <div class="reference-crop-actions">
-          <button class="button" type="button" id="discardReferenceCrop">Cancel</button>
-          <button class="button primary" type="button" id="applyReferenceCrop">
-            <i data-lucide="crop"></i>
-            <span>Crop image</span>
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="/firebase-config.js?v=20261203-2"></script>
     <script type="module" src="/script.js?v=20261203-1"></script>
   </body>

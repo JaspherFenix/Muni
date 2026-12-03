@@ -81,11 +81,11 @@
             </button>
             <input id="referenceImageInput" type="file" accept="image/*" hidden />
 
-            <button class="button primary send-button" type="submit">
+            <button class="button primary send-button desktop-submit" type="submit">
               <i data-lucide="send"></i>
               <span>Send confession</span>
             </button>
-            <p class="form-response" role="status" aria-live="polite"></p>
+            <p class="form-response desktop-submit-response" role="status" aria-live="polite"></p>
           </form>
 
           <section class="sketch-panel" id="sketch" aria-labelledby="sketchTitle">
@@ -129,6 +129,13 @@
               ></canvas>
             </div>
           </section>
+          <div class="mobile-submit-wrap">
+            <button class="button primary send-button" type="submit" form="confessionForm">
+              <i data-lucide="send"></i>
+              <span>Send confession</span>
+            </button>
+            <p class="form-response" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </section>
     </main>
