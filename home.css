@@ -227,16 +227,33 @@
 
 .muni-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 23px;
 }
 
 .muni-steps li {
+  min-width: 0;
+  padding: 23px;
+  border-radius: 8px;
+  background: var(--muni-light);
+}
+
+.muni-steps li:last-child {
+  grid-column: 1 / -1;
+}
+
+.muni-step-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.muni-step-top span {
+  color: #99701a;
+  font: italic 600 37px/1 var(--muni-display-font);
 }
 
 .muni-steps svg {
@@ -476,7 +493,9 @@
   align-items: center;
   gap: 32px;
   margin-top: 53px;
-  padding-block: 18px;
+  padding: 32px;
+  border-radius: 8px;
+  background: var(--muni-light);
 }
 
 .muni-privacy h2 {
@@ -676,6 +695,7 @@
     font-size: 27px;
   }
 
+  .muni-steps,
   .muni-privacy {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -687,13 +707,11 @@
   }
 
   .muni-steps li {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
+    padding: 16px;
   }
 
   .muni-steps h3 {
-    font-size: 21px;
+    font-size: 27px;
   }
 
   .muni-letter-types {
@@ -732,6 +750,7 @@
   .muni-privacy {
     gap: 20px;
     margin-top: 35px;
+    padding: 20px;
   }
 
   .muni-footer-main {
