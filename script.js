@@ -63,7 +63,7 @@ const retiredConfessionStorageKeys = [
   "roseboundLettersNonDemoCleanupV1",
 ];
 const homeArtworkPath = ["assets", `${["medieval", "dream", "garden"].join("-")}.png`].join("/");
-const firebaseConfig = window.INK_AND_ROSES_FIREBASE_CONFIG || {};
+const firebaseConfig = window.MUNI_FIREBASE_CONFIG || {};
 const maximumSketchStrokes = 240;
 const maximumSketchPoints = 12000;
 const maximumPointsPerStroke = 1600;

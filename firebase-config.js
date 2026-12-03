@@ -1,4 +1,4 @@
-window.INK_AND_ROSES_FIREBASE_CONFIG = {
+window.MUNI_FIREBASE_CONFIG = {
   apiKey: "AIzaSyDX-s84ILTDyP-TJ0MPFhCrAQtxh7TcUD8",
   authDomain: "ink-and-roses.firebaseapp.com",
   projectId: "ink-and-roses",
