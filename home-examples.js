@@ -8,7 +8,7 @@ const sketch = dialog.querySelector(".muni-example-sketch path");
 const samples = {
   confession: {
     kind: "Confession",
-    recipient: "Cess",
+    recipient: "you",
     message: "I still think about the walk home in the rain. That was when I wanted to tell you I liked you.",
     sketchTitle: "An ink sketch of a person with wavy hair",
     strokes: "M38 89Q25 64 42 38T83 22Q108 21 119 44T119 91M39 74Q38 58 47 51Q63 48 78 37Q88 49 110 52Q119 60 116 78M42 78Q38 85 48 94Q54 114 76 119Q100 117 108 93Q118 88 114 79M56 75q8-5 15 0m16 0q8-5 15 0m-22 3-3 13 6 1m-15 8q11 7 21 0M64 116v12q-23 4-37 19m64-31v12q26 5 40 19M33 96q-5 18 5 30m80-34q6 20-3 33",
