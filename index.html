@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css?v=20261202-1" />
-    <link rel="stylesheet" href="/home.css?v=20261203-2" />
+    <link rel="stylesheet" href="/home.css?v=20261203-3" />
   </head>
   <body class="muni-home" id="home">
     <header class="muni-header muni-wrap">
@@ -32,7 +32,7 @@
         <div class="muni-hero-copy">
           <h1 class="muni-kicker" id="pageTitle">Anonymous paper confessions</h1>
           <p class="muni-display">Some feelings are easier to <em>draw</em> than to say.</p>
-          <p class="muni-intro">Write a letter, sketch their face from memory, and seal it with no name. When they search for theirs, it is waiting.</p>
+          <p class="muni-intro">An anonymous letter. A sketch from memory.</p>
 
           <form class="muni-search" action="/results" method="get" role="search" aria-label="Find a letter">
             <input id="searchName" name="q" type="search" autocomplete="off" maxlength="80" required placeholder="Search a name" aria-label="Recipient name" />
@@ -42,13 +42,9 @@
             </button>
           </form>
 
-          <div class="muni-hero-action">
-            <span>Have something to say?</span>
-            <a class="muni-button muni-button-soft" href="/send">Write a letter</a>
-          </div>
           <p class="muni-disclosure">
             <i data-lucide="lock-keyhole" aria-hidden="true"></i>
-            <span><strong>Anonymous, not private.</strong> Letters are public; no sender name is shown.</span>
+            <a href="#privacy">Anonymous, not private.</a>
           </p>
         </div>
 
@@ -58,23 +54,19 @@
 
       <section class="muni-band muni-steps-band" id="how-it-works" aria-labelledby="steps-title">
         <div class="muni-wrap">
-          <p class="muni-kicker">How it works</p>
           <h2 id="steps-title">How a letter travels</h2>
           <ol class="muni-steps">
             <li>
-              <div class="muni-step-top"><i data-lucide="pencil" aria-hidden="true"></i><span aria-hidden="true">1</span></div>
-              <h3>Write and sketch</h3>
-              <p>A message and a portrait from memory. A reference photo can stay beside your canvas without becoming part of the letter.</p>
+              <i data-lucide="pencil" aria-hidden="true"></i>
+              <h3>Write &amp; sketch</h3>
             </li>
             <li>
-              <div class="muni-step-top"><i data-lucide="mail" aria-hidden="true"></i><span aria-hidden="true">2</span></div>
-              <h3>Seal it, no name</h3>
-              <p>Your sketch and message become a sealed letter without a sender name.</p>
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <h3>Seal it</h3>
             </li>
             <li>
-              <div class="muni-step-top"><i data-lucide="search" aria-hidden="true"></i><span aria-hidden="true">3</span></div>
+              <i data-lucide="search" aria-hidden="true"></i>
               <h3>Found by name</h3>
-              <p>The envelope appears when someone searches the recipient's name. Breaking the seal reveals the sketch and message.</p>
             </li>
           </ol>
         </div>
@@ -82,51 +74,41 @@
 
       <section class="muni-band" id="letters" aria-labelledby="letters-title">
         <div class="muni-wrap">
-          <p class="muni-kicker">Letters</p>
-          <h2 id="letters-title">Every kind of feeling fits in an envelope</h2>
-          <p class="muni-section-intro">Not only confessions. An envelope can hold a thank-you, an apology, or a memory.</p>
+          <h2 id="letters-title">Sample letters</h2>
 
           <ul class="muni-letter-types">
             <li>
               <button class="muni-sample" type="button" data-letter-sample="confession" aria-haspopup="dialog" aria-label="Open confession example">
                 <span class="muni-envelope" aria-hidden="true"><span></span></span>
                 <span class="muni-sample-title">Confession</span>
-                <span class="muni-sample-description">Something left unsaid.</span>
               </button>
             </li>
             <li class="muni-letter-thanks">
               <button class="muni-sample" type="button" data-letter-sample="thanks" aria-haspopup="dialog" aria-label="Open thank you example">
                 <span class="muni-envelope" aria-hidden="true"><span></span></span>
                 <span class="muni-sample-title">Thank you</span>
-                <span class="muni-sample-description">For something that stayed with you.</span>
               </button>
             </li>
             <li class="muni-letter-apology">
               <button class="muni-sample" type="button" data-letter-sample="apology" aria-haspopup="dialog" aria-label="Open apology example">
                 <span class="muni-envelope" aria-hidden="true"><span></span></span>
                 <span class="muni-sample-title">Apology</span>
-                <span class="muni-sample-description">Words you wish you had said.</span>
               </button>
             </li>
             <li class="muni-letter-memory">
               <button class="muni-sample" type="button" data-letter-sample="memory" aria-haspopup="dialog" aria-label="Open memory example">
                 <span class="muni-envelope" aria-hidden="true"><span></span></span>
                 <span class="muni-sample-title">Memory</span>
-                <span class="muni-sample-description">A moment you still remember.</span>
               </button>
             </li>
           </ul>
 
           <section class="muni-privacy" id="privacy" aria-labelledby="privacy-title">
-            <div>
-              <p class="muni-kicker">Before you send</p>
-              <h2 id="privacy-title">Anonymous, <em>not private.</em></h2>
-              <p>MUNI does not ask for a sender name. The letter itself is public, so share only what you would be comfortable with others reading.</p>
-            </div>
+            <h2 id="privacy-title">Anonymous, <em>not private.</em></h2>
             <ul>
-              <li><i data-lucide="check" aria-hidden="true"></i><span><strong>No sender name is shown.</strong> Published letters do not carry a sender name.</span></li>
-              <li><i data-lucide="check" aria-hidden="true"></i><span><strong>Letters are public.</strong> Anyone can find one by searching the recipient's name.</span></li>
-              <li><i data-lucide="check" aria-hidden="true"></i><span><strong>Reference photos stay on your device.</strong> They are not part of the published letter.</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Letters are public and searchable by recipient.</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>No sender name is shown.</span></li>
+              <li><i data-lucide="check" aria-hidden="true"></i><span>Reference photos stay on your device.</span></li>
             </ul>
           </section>
         </div>
@@ -135,7 +117,6 @@
       <section class="muni-band muni-closing" id="send" aria-labelledby="closing-title">
         <div class="muni-wrap">
           <h2 id="closing-title">What have you been keeping <em>beneath the roses?</em></h2>
-          <p>A thank-you, an apology, a memory, or something you never found the words for.</p>
           <a class="muni-button muni-button-light" href="/send">Write a letter</a>
         </div>
       </section>
@@ -193,6 +174,6 @@
     <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="/firebase-config.js?v=20261203-2"></script>
     <script type="module" src="/script.js?v=20261203-1"></script>
-    <script type="module" src="/home-examples.js?v=20261203-1"></script>
+    <script type="module" src="/home-examples.js?v=20261203-2"></script>
   </body>
 </html>
